@@ -24,6 +24,6 @@ Method & path	Effect
 
 ```bash
 sudo apt install python3-smbus2 python3-flask
-python3 relay_api/wsgi.py
+python3 wsgi.py
 ```
 
