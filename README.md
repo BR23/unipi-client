@@ -2,9 +2,7 @@
 
 A flask app to run on the UniPi Pi for controlling the relays.
 
-## Design
-
-The split Flask app is in the panel — five files under a relay_api/ package, each headed by a # FILE: comment showing where its content goes. Design highlights:
+## Design highlights
 
 **Architecture**: Application-factory pattern (create_app()), a Blueprint for the routes, a Config class, and — the key addition — a RelayBoard wrapper that adds a thread lock around the UniPiRelay library. That lock matters: Flask can serve concurrent requests, and your library does a read-modify-write of the MCP23008 latch for every operation. Without the lock, two simultaneous requests could interleave their reads/writes and clobber each other's state.
 
